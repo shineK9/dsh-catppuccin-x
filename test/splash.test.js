@@ -87,7 +87,7 @@ test('injectSplash: coldbrew 配色（自造浅色 flavor，不得回退深色�
   const out = injectSplash(SAMPLE_HTML, 'coldbrew', SAMPLE_SVG)
   assert.ok(out.includes('background:#fbfcfe'))
   assert.ok(out.includes('--mantle:#f1f6fc'))
-  assert.ok(out.includes('--text:#3d4a63'))
+  assert.ok(out.includes('--text:#2f3c56'))
   assert.ok(!out.includes('background:#1e1e2e'))
 })
 

@@ -4,9 +4,10 @@
  * 1. **字体下线** —— DSH 原生外观设置已支持界面 / 代码字体，插件不再注入
  *    `:root` 字体变量，也不再把字体字段写进设置文档（旧文档里的遗留字段被忽略）。
  * 2. **品牌徽章前景色阈值** —— 徽章 / 主按钮的字色不能按 flavor 明暗一刀切。
- *    浅色 flavor 的 peach（#fe640b）白字 2.98:1、深字（coldbrew text #3d4a63）
- *    2.99:1，几乎打平；pink（#ea76cb）白字 2.64:1、深字 3.04:1，深字明显更清楚。
- *    实现只在深字比白字高出 0.1 个对比度点时才切深字，本测试独立复算对比度，
+ *    浅色 flavor 的 peach（#fe640b）白字 2.98:1、深字（coldbrew ink #3d4a63）
+ *    2.99:1，几乎打平；pink（#ea76cb）白字 2.64:1、深字 3.37:1，深字明显更清楚。
+ *    深字取 palette.ink（未声明 ink 的 flavor 退回 text），于是正文字色可以单独
+ *    调深；实现只在深字比白字高出 0.1 个对比度点时才切深字，本测试独立复算对比度，
  *    验证每种 flavor × 强调色都满足这条阈值语义。
  * 3. **执行中文字流光** —— TextShimmer 的 content 改为「蓝 ↔ 强调色 ↔ 紫」三色
  *    渐变并循环流动；旧版 `[data-text-shimmer]` 选择器在 0.2.x 已失效，测试锁定
@@ -146,9 +147,10 @@ test('badge / primary foreground picks the higher-contrast ink for every flavor 
         ? theme.tokens['--dsw-alias-label-primary-foreground']
         : override.patch['--dsw-alias-label-primary-foreground'].light
 
-      // 候选深字：浅色 flavor 用 text、深色 flavor 用 base（与注册的 tokens 同源值）。
+      // 候选深字：浅色 flavor 读注册 token 里的 on-accent ink（palette.ink，未声明时
+      // 退回 label-primary —— 见 buildTokens 的 --cppc-on-color-ink）；深色 flavor 用 base。
       const darkInk = theme.colorScheme === 'light'
-        ? theme.tokens['--dsw-alias-label-primary']
+        ? theme.tokens['--cppc-on-color-ink']
         : theme.tokens['--dsw-alias-bg-base']
       const whiteRatio = contrast(bg, '#ffffff')
       const darkRatio = contrast(bg, darkInk)
@@ -174,7 +176,9 @@ test('the reported case — coldbrew + peach — now uses light glyphs on the or
   // 品牌徽章字形由 client.js 的静态 CSS 指向 label-primary-foreground。
   const bundle = await readFile(new URL('../lib/client.js', import.meta.url), 'utf8')
   assert.ok(bundle.includes('g[clip-path="url(#dsh-wordmark-badge-clip)"] path{fill:var(--dsw-alias-label-primary-foreground)}'))
-  assert.equal(theme.tokens['--dsw-alias-label-primary'], '#3d4a63')
+  assert.equal(theme.tokens['--dsw-alias-label-primary'], '#2f3c56')
+  // 正文色加深不牵动有色底深字基准：徽章前景仍按 palette.ink 判定。
+  assert.equal(theme.tokens['--cppc-on-color-ink'], '#3d4a63')
 
   // 浅粉底仍判给深字：阈值不能把 pink 一起翻成白字。
   const pink = await probe('coldbrew', 'pink')
@@ -219,11 +223,11 @@ test('remaining built-in surfaces are themed (floating UI / status / diff / shik
 
   // 链接 / tooltip / toast / 菜单：内置用中性灰，必须换成 Catppuccin 层色
   assert.equal(tokens['--dsw-alias-link'], '#1e66f5')
-  assert.equal(tokens['--dsw-alias-tooltip-bg'], '#3d4a63')
-  assert.equal(tokens['--dsw-alias-toast-bg'], '#3d4a63')
+  assert.equal(tokens['--dsw-alias-tooltip-bg'], '#2f3c56')
+  assert.equal(tokens['--dsw-alias-toast-bg'], '#2f3c56')
   assert.equal(tokens['--dsw-alias-toast-label'], '#fbfcfe')
   assert.ok(String(tokens['--dsw-menu-surface-fill']).includes('color-mix'))
-  assert.equal(tokens['--dsw-alias-menu-icon'], '#667390')
+  assert.equal(tokens['--dsw-alias-menu-icon'], '#5d6987')
 
   // 状态文字 / diff / 静态色板：内置 amber/绿红两套色系 → Catppuccin
   assert.equal(tokens['--dsw-alias-state-warn-label'], '#df8e1d')
@@ -244,7 +248,7 @@ test('remaining built-in surfaces are themed (floating UI / status / diff / shik
   // onboarding 渐变 / 思考块渐隐
   assert.ok(String(tokens['--dsw-gradient-onboarding-blue-stops']).includes('#1e66f5'))
   assert.ok(String(tokens['--dsw-linear-gradient-think']).includes('#fbfcfe'))
-  assert.ok(String(tokens['--cppc-hovercard-bg']).includes('#3d4a63'))
+  assert.ok(String(tokens['--cppc-hovercard-bg']).includes('#2f3c56'))
 
   // 强调色相关项跟随当前强调色（peach）
   const { overrides } = await probe('coldbrew', 'peach')
