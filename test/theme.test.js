@@ -323,8 +323,8 @@ test('desktop chrome stays flat and the Windows titlebar follows the session bac
     'the frame must not show the sidebar colour in the corner gap'
   )
   assert.ok(
-    bundle.includes('[class*="_sidebarCol"]{border-radius:0 var(--dsh-windows-content-radius,16px) 0 0;corner-shape:round}'),
-    'the sidebar must own the rounding at the junction'
+    bundle.includes('[class*="_sidebarCol"]{border-radius:0}'),
+    'the junction must be a square corner (no radius on the sidebar)'
   )
   assert.equal(bundle.includes('_centerCol{border-radius'), false, 'the centre column keeps its own radius from DSH')
 })
