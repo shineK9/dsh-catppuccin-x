@@ -1,8 +1,0 @@
-feat(desktop): 干净底色 + 标题栏跟随会话色
-
-- 侧栏 / Windows 标题条上的胶片颗粒（dsh-workbench 的 --wb-grain）置空，
-  浅色 flavor 不再整片发灰发脏
-- Windows 标题条改为 --dsw-alias-bg-base，与会话面板连成一片
-- 交界处 16px 圆角仍由 DSH 的 centerCol 自绘，frame 保持侧栏色，
-  圆角外侧楔形缺口取侧栏色，侧栏顶边顺圆弧收进标题栏
-- 版本 0.7.0 -> 0.7.1
