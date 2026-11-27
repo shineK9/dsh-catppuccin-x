@@ -10,6 +10,8 @@
 - **Coldbrew（冷萃）**：基于 Latte 重做的浅色 flavor —— 底色从中性灰换成近白冷调（base `#fbfcfe`、侧栏 `#f1f6fc`），浅色模式的边框 / chip / 代码底改用冷蓝灰 veil（`#5b76a8`）而不是灰字混色，整屏去灰提亮；正文对比度 8.68:1（Latte 为 7.45:1），观感清爽、干净
 - **六种强调色**：淡紫 / 蓝 / 绿 / 蜜桃 / 红 / 粉，基于 `theme.overrideTokens` 叠加层实现，可叠加在任意活动主题之上
 - **接管内置主题没覆盖的 UI 面**：tooltip / 菜单 / toast / 状态文字 / diff / 文档预览 / onboarding 渐变 / Shiki 代码高亮 / 文本选择 / hovercard 等 token 一并映射到 Catppuccin，避免主题里露出中性灰或 GitHub 色系
+- **对齐 DSH 0.2.2 新增语义面**：计划 / 日程 / 交付物卡片（`card-fill` / `card-fill-hover` / `card-tile-fill`）、空状态插图四层、JSON 树语法、上下文占用图表三类、悬停卡官方 alias（`hovercard-*`）、选中卡片边框、轨迹高亮、已完成状态、macOS 侧栏玻璃 / 洗色等，全部按 Catppuccin 语义映射；0.2.2 起组件不再写死 `--dsw-hovercard-bg`，旧的哈希类名 CSS 兜底随之删除，改由官方 token 生效。
+- **跟随 DSH 版本刷新 token 基准**：`docs/reference` 由 `app.asar` 重新抽取，已对齐 0.2.2-rc.5 的 573 个 token（0.2.1 时代为 507）。
 - **品牌字标跟随强调色**：顶部 "harness" 品牌徽章自动采用当前强调色；徽章字色按 WCAG 对比度阈值（`onColor()`）在浅色字 / 深色字之间二选一 —— 深字须明显更清楚才启用，所以橙底蜜桃拿到浅色字、浅粉底粉红仍拿深色字，深浅 flavor 都不再出现「深字压深底」
 - **执行中文字流光**：步骤标题 / 运行状态 / 工具行等 `TextShimmer` 文字染成「蓝 ↔ 强调色 ↔ 紫」三色主色渐变，4s 循环流动；强调色切换时中间色同步替换，重绘只动 `background-position`，不打扰宿主动画
 - **品牌化首屏加载页**：内联 Catppuccin logo + 四个呼吸点，随已保存的 flavor 自动变色，logo 缺失时安全降级为默认加载页
@@ -85,7 +87,7 @@ pnpm add dsh-catppuccin-x
 ├── scripts/
 │   └── extract-theme-tokens.mjs  # 从 app.asar 重新抽取 token 参考表
 ├── docs/reference/
-│   ├── dsh-theme-tokens.md       # 507 个可覆盖 token 总表（含浅/深色值与插件覆盖标记）
+│   ├── dsh-theme-tokens.md       # 573 个可覆盖 token 总表（含浅/深色值与插件覆盖标记）
 │   ├── dsh-theme-tokens.html     # 同一份数据的可搜索查看器
 │   └── README.md                 # 文档说明与刷新方式
 ├── cordis.patch.yml      # profile 层插入声明（bundle patch）

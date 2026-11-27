@@ -4,7 +4,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| [dsh-theme-tokens.md](dsh-theme-tokens.md) | 完整分组表：507 个 token，浅色 / 深色两套值，`✓` 标记本插件已覆盖 |
+| [dsh-theme-tokens.md](dsh-theme-tokens.md) | 完整分组表：573 个 token（DSH 0.2.2-rc.5），浅色 / 深色两套值，`✓` 标记本插件已覆盖 |
 | [dsh-theme-tokens.html](dsh-theme-tokens.html) | 同一份数据的单文件查看器：搜索、按分组筛选、「只看插件已覆盖」、点击复制 |
 
 ## 数据来源

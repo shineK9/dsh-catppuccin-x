@@ -1,7 +1,7 @@
 # DSH 可覆盖 Token 总表
 
 > 来源：DeepSeek Harness 内置主题样式（`body` / `body[data-ds-dark-theme]` / `:root`）+ 组件 CSS 实际消费的变量 + 插件 `dsh-catppuccin-x` 的 `lib/client.js`。
-> 共 **507** 个 token；✓ 表示当前 catppuccin-x 插件已经在覆盖它。
+> 共 **574** 个 token；✓ 表示当前 catppuccin-x 插件已经在覆盖它。
 > 生成方式：`node scripts/extract-theme-tokens.mjs "<path-to-app.asar>"`（DSH 升级后重跑即可刷新）。
 
 说明：CSS 自定义属性理论上都能覆盖，但只有被内置样式实际消费的才会生效；本表只收内置样式**实际定义/使用**的 token。覆盖方式：主题 `theme.register({ tokens })`、强调色层 `theme.overrideTokens()`，或插件 CSS 里按作用域写 `--token: value`。
@@ -10,17 +10,17 @@
 
 | 分组 | 数量 | token 前缀 | 用途 |
 | --- | ---: | --- | --- |
-| 语义别名 alias | 105 | `--dsw-alias-*` | 组件读取的语义 token：文字/背景/边框/品牌/状态/滚动条/markdown 等 |
-| 组件专用 specific | 11 | `--dsw-specific-*` | 特定组件专用：气泡、输入框、侧栏、菜单、选择器等 |
-| 布局 & 组件变量 | 45 | `--dsh-*` | 组件自己定义、可在作用域内覆盖的变量：会话宽度、字号、流间距、滚动条、composer 等 |
-| 仅在组件中消费 | 46 | `var(--dsw-*) / var(--dsh-*)` | 没有全局定义、只作为 var() 回退值或运行时由组件写入的变量，覆盖后同样生效 |
+| 语义别名 alias | 136 | `--dsw-alias-*` | 组件读取的语义 token：文字/背景/边框/品牌/状态/滚动条/markdown 等 |
+| 组件专用 specific | 21 | `--dsw-specific-*` | 特定组件专用：气泡、输入框、侧栏、菜单、选择器等 |
+| 布局 & 组件变量 | 51 | `--dsh-*` | 组件自己定义、可在作用域内覆盖的变量：会话宽度、字号、流间距、滚动条、composer 等 |
+| 仅在组件中消费 | 59 | `var(--dsw-*) / var(--dsh-*)` | 没有全局定义、只作为 var() 回退值或运行时由组件写入的变量，覆盖后同样生效 |
 | 圆角 / 阴影 / 过渡 | 15 | `--dsw-radius-* / --dsw-shadow-* / --ds-transition-*` | 圆角、阴影层级、focus ring、遮罩、缓动与时长 |
 | 渐变 / 滚动条 / 其他 | 16 | `其余 --dsw-*` | 渐变、菜单表面、滚动条初始化值、shiki 代码高亮配色等 |
 | 字体排印 font | 184 | `--dsw-font-*` | markdown 标题/正文、代码、brand 字体等字体 shorthand 与分项 token |
-| 静态色板 static | 76 | `--dsw-static-*` | 原始色阶（neutral / neutral-bluish / blue / deepseek / red / green / amber），alias 的取值来源 |
-| 插件私有 | 9 | `--cppc-*` | dsh-catppuccin-x 自己的变量（流光三色、hovercard 等） |
+| 静态色板 static | 81 | `--dsw-static-*` | 原始色阶（neutral / neutral-bluish / blue / deepseek / red / green / amber），alias 的取值来源 |
+| 插件私有 | 11 | `--cppc-*` | dsh-catppuccin-x 自己的变量（流光三色、hovercard 等） |
 
-## 语义别名 alias（105）
+## 语义别名 alias（136）
 
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
@@ -46,6 +46,7 @@
 | `--dsw-alias-border-l2-darkmode-thin` | #0000001a | #ffffff0f | ✓ |
 | `--dsw-alias-border-l3` | #0000001f | #ffffff29 | ✓ |
 | `--dsw-alias-border-l4` | #00000029 | #fff3 | ✓ |
+| `--dsw-alias-border-selected` | var(--dsw-static-neutral-bluish-400) | var(--dsw-static-neutral-bluish-400) | ✓ |
 | `--dsw-alias-brand-primary` | var(--dsw-static-neutral-bluish-1000) | var(--dsw-static-neutral-bluish-50) | ✓ |
 | `--dsw-alias-brand-primary-invert` | var(--dsw-static-neutral-bluish-1000) | var(--dsw-static-neutral-bluish-50) | ✓ |
 | `--dsw-alias-brand-primary-new-colorprimary-new-color` | #4176e6 | var(--dsw-static-deepseek-450) | ✓ |
@@ -65,6 +66,12 @@
 | `--dsw-alias-button-tool-bar-fill` | #54555780 | #54555780 | ✓ |
 | `--dsw-alias-button-tool-bar-fill-invisible` | #1f1f1f5c | #1f1f1f5c | ✓ |
 | `--dsw-alias-button-tool-bar-hover` | #54555799 | #54555799 | ✓ |
+| `--dsw-alias-card-fill` | var(--dsw-static-neutral-50) | var(--dsw-static-neutral-850) | ✓ |
+| `--dsw-alias-card-fill-hover` | var(--dsw-static-neutral-100) | var(--dsw-static-neutral-800) | ✓ |
+| `--dsw-alias-card-tile-fill` | color-mix(in srgb, var(--dsw-static-neutral-00) 50%, transparent) | color-mix(in srgb, var(--dsw-static-neutral-00) 5%, transparent) | ✓ |
+| `--dsw-alias-chart-messages` | var(--dsw-static-blue-450) | var(--dsw-static-blue-450) | ✓ |
+| `--dsw-alias-chart-system` | var(--dsw-static-neutral-bluish-400) | var(--dsw-static-neutral-bluish-400) | ✓ |
+| `--dsw-alias-chart-tools` | var(--dsw-static-violet-400) | var(--dsw-static-violet-400) | ✓ |
 | `--dsw-alias-code-diff-added` | var(--dsw-static-green-500-a08) | var(--dsw-static-green-500-a12) | ✓ |
 | `--dsw-alias-code-diff-deleted` | var(--dsw-static-red-600-a08) | var(--dsw-static-red-400-a12) | ✓ |
 | `--dsw-alias-file-diff-added-bg` | #e6f4e7 | #1f3124 | ✓ |
@@ -73,23 +80,43 @@
 | `--dsw-alias-file-diff-deleted-bg` | #fce6e2 | #3c1f1b | ✓ |
 | `--dsw-alias-file-diff-deleted-gutter` | #fdece9 | #28130e | ✓ |
 | `--dsw-alias-file-diff-deleted-marker` | #ba2723 | #fa423e | ✓ |
+| `--dsw-alias-hovercard-bg` | var(--dsw-static-neutral-bluish-850) | var(--dsw-static-neutral-bluish-850) | ✓ |
+| `--dsw-alias-hovercard-label-primary` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-00) | ✓ |
+| `--dsw-alias-hovercard-label-secondary` | var(--dsw-static-neutral-bluish-300) | var(--dsw-static-neutral-bluish-300) | ✓ |
+| `--dsw-alias-hovercard-label-tertiary` | var(--dsw-static-neutral-bluish-400) | var(--dsw-static-neutral-bluish-400) | ✓ |
+| `--dsw-alias-hovercard-state-done` | var(--dsw-static-violet-400) | var(--dsw-static-violet-400) | ✓ |
+| `--dsw-alias-hovercard-state-error` | var(--dsw-static-red-400) | var(--dsw-static-red-400) | ✓ |
+| `--dsw-alias-illustration-background` | var(--dsw-static-neutral-bluish-55) | var(--dsw-static-neutral-bluish-850) | ✓ |
+| `--dsw-alias-illustration-backing` | var(--dsw-static-neutral-bluish-310) | var(--dsw-static-neutral-bluish-750) | ✓ |
+| `--dsw-alias-illustration-detail` | var(--dsw-static-neutral-bluish-310) | var(--dsw-static-neutral-bluish-600) | ✓ |
+| `--dsw-alias-illustration-inset` | var(--dsw-alias-illustration-surface) | var(--dsw-alias-illustration-backing) | ✓ |
+| `--dsw-alias-illustration-shadow` | var(--dsw-alias-illustration-surface) | var(--dsw-alias-illustration-backing) | ✓ |
+| `--dsw-alias-illustration-surface` | var(--dsw-static-neutral-bluish-90) | var(--dsw-static-neutral-bluish-700) | ✓ |
 | `--dsw-alias-interactive-bg-active` | #2631481a | #ffffff24 | ✓ |
 | `--dsw-alias-interactive-bg-hover` | #2631480f | #ffffff14 | ✓ |
 | `--dsw-alias-interactive-bg-hover-accent` | #26314824 | #ffffff3d | ✓ |
 | `--dsw-alias-interactive-bg-hover-danger` | #ec13130d | #f25a5a26 | ✓ |
 | `--dsw-alias-interactive-bg-hover-solid` | var(--dsw-static-neutral-bluish-75) | var(--dsw-static-neutral-bluish-800) | ✓ |
+| `--dsw-alias-json-tree-hover` | #3c40430a | #e8eaed0d | ✓ |
+| `--dsw-alias-json-tree-icon` | #5f6368 | #9aa0a6 | ✓ |
+| `--dsw-alias-json-tree-keyword` | #1c00cf | #99c8ff | ✓ |
+| `--dsw-alias-json-tree-number` | #1c00cf | #99c8ff | ✓ |
+| `--dsw-alias-json-tree-property` | #881391 | #5db0d7 | ✓ |
+| `--dsw-alias-json-tree-punctuation` | #202124 | #e8eaed | ✓ |
+| `--dsw-alias-json-tree-string` | #c41a16 | #f28b82 | ✓ |
 | `--dsw-alias-label-caption` | var(--dsw-static-neutral-bluish-400) | var(--dsw-static-neutral-bluish-600) | ✓ |
 | `--dsw-alias-label-deep-diving` | color-mix(in srgb, var(--dsw-static-deepseek-500) 70%, var(--dsw-static-blue-950)) | color-mix(in srgb, var(--dsw-static-deepseek-450) 55%, var(--dsw-static-neutral-bluish-400)) | ✓ |
 | `--dsw-alias-label-deep-diving-shimmer` | color-mix(in srgb, var(--dsw-static-deepseek-500) 30%, var(--dsw-static-blue-950)) | color-mix(in srgb, var(--dsw-static-blue-300) 65%, var(--dsw-static-deepseek-400)) | ✓ |
 | `--dsw-alias-label-dimmed` | var(--dsw-static-neutral-bluish-200) | var(--dsw-static-neutral-bluish-750) | ✓ |
 | `--dsw-alias-label-document-preview` | var(--dsw-static-neutral-bluish-700) | var(--dsw-static-neutral-bluish-300) | ✓ |
+| `--dsw-alias-label-on-color` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-00) | ✓ |
 | `--dsw-alias-label-primary` | var(--dsw-static-neutral-bluish-1000) | var(--dsw-static-neutral-bluish-50) | ✓ |
 | `--dsw-alias-label-primary-bluish` | var(--dsw-static-blue-900) | var(--dsw-static-neutral-bluish-50) | ✓ |
 | `--dsw-alias-label-primary-dimmed` | var(--dsw-static-neutral-bluish-950) | var(--dsw-static-neutral-bluish-100) | ✓ |
 | `--dsw-alias-label-primary-foreground` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-1000) | ✓ |
 | `--dsw-alias-label-primary-inverted` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-800) | ✓ |
 | `--dsw-alias-label-secondary` | var(--dsw-static-neutral-bluish-700) | var(--dsw-static-neutral-bluish-300) | ✓ |
-| `--dsw-alias-label-shimmer` | color-mix(in srgb, var(--dsw-static-neutral-1000) 30%, transparent) | color-mix(in srgb, var(--dsw-static-neutral-00) 45%, transparent) |  |
+| `--dsw-alias-label-shimmer` | color-mix(in srgb, var(--dsw-static-neutral-1000) 30%, transparent) | color-mix(in srgb, var(--dsw-static-neutral-00) 45%, transparent) | ✓ |
 | `--dsw-alias-label-tertiary` | var(--dsw-static-neutral-bluish-600) | var(--dsw-static-neutral-bluish-400) | ✓ |
 | `--dsw-alias-link` | var(--dsw-static-deepseek-500) | var(--dsw-static-deepseek-400) | ✓ |
 | `--dsw-alias-markdown-citation` | var(--dsw-static-neutral-bluish-100) | var(--dsw-static-neutral-bluish-800) | ✓ |
@@ -112,6 +139,7 @@
 | `--dsw-alias-settings-card-fill` | var(--dsw-alias-bg-layer-2) |  | ✓ |
 | `--dsw-alias-state-business-primary` | var(--dsw-static-deepseek-500) | var(--dsw-static-deepseek-400) | ✓ |
 | `--dsw-alias-state-business-tertiary` | var(--dsw-static-deepseek-100) | var(--dsw-static-deepseek-800) | ✓ |
+| `--dsw-alias-state-done-primary` | var(--dsw-static-violet-600) | var(--dsw-static-violet-400) | ✓ |
 | `--dsw-alias-state-error-primary` | var(--dsw-static-red-600) | var(--dsw-static-red-400) | ✓ |
 | `--dsw-alias-state-error-secondary` | var(--dsw-static-red-400) | var(--dsw-static-red-400) | ✓ |
 | `--dsw-alias-state-idle-primary` | var(--dsw-static-neutral-300) | var(--dsw-static-neutral-600) | ✓ |
@@ -123,39 +151,54 @@
 | `--dsw-alias-state-warn-secondary` | var(--dsw-static-amber-400) | var(--dsw-static-amber-400) | ✓ |
 | `--dsw-alias-state-warn-tertiary` | var(--dsw-static-amber-100) | var(--dsw-static-amber-900) | ✓ |
 | `--dsw-alias-switch-thumb` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-400) | ✓ |
+| `--dsw-alias-toast-action` | var(--dsw-static-deepseek-400) | var(--dsw-static-deepseek-400) | ✓ |
 | `--dsw-alias-toast-bg` | var(--dsw-static-neutral-bluish-800) | var(--dsw-static-neutral-bluish-750) | ✓ |
 | `--dsw-alias-toast-label` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-00) | ✓ |
 | `--dsw-alias-tooltip-bg` | var(--dsw-static-neutral-bluish-850) | var(--dsw-static-neutral-bluish-750) | ✓ |
-| `--dsw-alias-tooltip-key-bg` | color-mix(in srgb, var(--dsw-alias-tooltip-bg), white 18%) | color-mix(in srgb, var(--dsw-alias-tooltip-bg), white 18%) |  |
-| `--dsw-alias-turn-trigger-bg` | var(--dsw-alias-markdown-code-block) | var(--dsw-alias-interactive-bg-hover) |  |
-| `--dsw-alias-turn-trigger-bg-hover` | var(--dsw-alias-interactive-bg-hover) | var(--dsw-alias-interactive-bg-active) |  |
+| `--dsw-alias-tooltip-key-bg` | color-mix(in srgb, var(--dsw-alias-tooltip-bg), white 18%) | color-mix(in srgb, var(--dsw-alias-tooltip-bg), white 18%) | ✓ |
+| `--dsw-alias-tooltip-label` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-00) | ✓ |
+| `--dsw-alias-trajectory-accent` | var(--dsw-static-blue-500) | var(--dsw-static-blue-500) | ✓ |
+| `--dsw-alias-turn-trigger-bg` | var(--dsw-alias-markdown-code-block) | var(--dsw-alias-interactive-bg-hover) | ✓ |
+| `--dsw-alias-turn-trigger-bg-hover` | var(--dsw-alias-interactive-bg-hover) | var(--dsw-alias-interactive-bg-active) | ✓ |
 
-## 组件专用 specific（11）
+## 组件专用 specific（21）
 
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
 | `--dsw-specific-bubble` | var(--dsw-static-deepseek-50) | var(--dsw-static-neutral-bluish-850) | ✓ |
 | `--dsw-specific-bubble-highlight` | var(--dsw-static-deepseek-200) | var(--dsw-static-neutral-bluish-750) | ✓ |
+| `--dsw-specific-file-upload-track` | #00000014 | #00000014 | ✓ |
+| `--dsw-specific-guide-hero` | var(--dsw-static-neutral-200) | var(--dsw-static-neutral-700) | ✓ |
 | `--dsw-specific-input-major` | var(--dsw-static-neutral-bluish-00) | var(--dsw-static-neutral-bluish-850) | ✓ |
 | `--dsw-specific-login-input` | var(--dsw-static-neutral-bluish-50) | var(--dsw-static-neutral-bluish-900) | ✓ |
-| `--dsw-specific-menu` | var(--dsw-menu-surface-fill) | var(--dsw-menu-surface-fill) |  |
+| `--dsw-specific-menu` | var(--dsw-menu-surface-fill) | var(--dsw-menu-surface-fill) | ✓ |
 | `--dsw-specific-selector` | var(--dsw-static-neutral-bluish-60) | var(--dsw-static-neutral-bluish-800) | ✓ |
 | `--dsw-specific-sidebar-fill` | var(--dsw-static-neutral-bluish-50) | var(--dsw-static-neutral-bluish-900) | ✓ |
+| `--dsw-specific-sidebar-glass-collapsed-fill` | transparent | var(--dsw-specific-sidebar-glass-fill) | ✓ |
+| `--dsw-specific-sidebar-glass-collapsed-hover` | var(--dsw-alias-interactive-bg-hover) | var(--dsw-specific-sidebar-glass-hover) | ✓ |
+| `--dsw-specific-sidebar-glass-fill` | #ffffff8c | #ffffff26 | ✓ |
+| `--dsw-specific-sidebar-glass-hover` | #ffffff4d | #fff3 | ✓ |
 | `--dsw-specific-sidebar-nav-item-active` | var(--dsw-static-neutral-bluish-100) | var(--dsw-static-neutral-bluish-750) | ✓ |
 | `--dsw-specific-sidebar-nav-item-active-accent` | var(--dsw-static-deepseek-100) | var(--dsw-static-neutral-bluish-800) | ✓ |
-| `--dsw-specific-sidebar-nav-item-hover` | var(--dsw-static-neutral-bluish-75) | var(--dsw-static-neutral-bluish-850) | ✓ |
+| `--dsw-specific-sidebar-right-flash` | var(--dsw-alias-brand-primary-new-colorprimary-new-color) | var(--dsw-static-neutral-00) | ✓ |
+| `--dsw-specific-sidebar-tint` | color-mix(in srgb, color-mix(in srgb, var(--dsw-specific-sidebar-fill) 97%, #7a9bf0) 40%, transparent) | color-mix(in srgb, var(--dsw-specific-sidebar-fill) 50%, transparent) | ✓ |
+| `--dsw-specific-sidebar-wash-bottom` | #8f89b817 | #8f89b812 | ✓ |
+| `--dsw-specific-sidebar-wash-bottom-clear` | #8f89b800 |  | ✓ |
+| `--dsw-specific-sidebar-wash-top` | #7a9bf01a |  | ✓ |
 | `--dsw-specific-tip` | var(--dsw-static-neutral-bluish-60) |  | ✓ |
 
-## 布局 & 组件变量（45）
+## 布局 & 组件变量（51）
 
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
 | `--dsh-answer-field-padding` | 0 |  |  |
+| `--dsh-assistant-block-gap` | 16px |  |  |
 | `--dsh-boot-border` | rgb(0 0 0 / 10%) |  |  |
 | `--dsh-boot-brand` | #0f1115 |  |  |
 | `--dsh-boot-label-primary` | #0f1115 |  |  |
 | `--dsh-boot-label-secondary` | #61666b |  |  |
 | `--dsh-boot-label-tertiary` | #81858c |  |  |
+| `--dsh-button-outline-color` | transparent |  |  |
 | `--dsh-chat-content-width` | var(--dsh-chat-user-width,clamp(680px, calc(var(--dsh-conversation-column-width,0px) * .64), 920px)) |  |  |
 | `--dsh-chat-flow-gap` | 12px |  |  |
 | `--dsh-code-font-delta` | calc(var(--dsh-code-font-size,11px) - 11px) |  |  |
@@ -179,24 +222,28 @@
 | `--dsh-frame-leading-clearance` | 160px |  |  |
 | `--dsh-frame-overlay-top` | calc(var(--dsh-frame-top-clearance) + 20px) |  |  |
 | `--dsh-frame-top-clearance` | 48px |  |  |
+| `--dsh-menu-wide-align` | start |  |  |
+| `--dsh-menu-window-top` | max(12px, var(--dsh-frame-overlay-top, 12px)) |  |  |
 | `--dsh-onboarding-border-angle` | 90deg |  |  |
 | `--dsh-scrollbar-thumb` | var(--dsw-alias-scrollbar-bg-l1) |  |  |
 | `--dsh-scrollbar-thumb-border` | 0px |  |  |
 | `--dsh-scrollbar-thumb-hover` | var(--dsw-alias-scrollbar-hover-l1) |  |  |
 | `--dsh-scrollbar-track-margin` | 0px |  |  |
 | `--dsh-scrollbar-width` | 6px |  |  |
-| `--dsh-session-list-edge-inset` | var(--dsh-sidebar-inline-padding) |  |  |
-| `--dsh-session-list-scrollbar-offset` | 2px |  |  |
-| `--dsh-session-list-scrollbar-width` | 5px |  |  |
-| `--dsh-sidebar-inline-padding` | 12px |  |  |
+| `--dsh-sidebar-label-gap` | 6px |  |  |
+| `--dsh-sidebar-paint-inset` | 3px |  |  |
+| `--dsh-sidebar-row-padding` | 12px |  |  |
+| `--dsh-subagent-menu-width` | min(360px, calc(100vw - 32px)) |  |  |
+| `--dsh-tab-hit-inline` | 10px |  |  |
 | `--dsh-table-lead` | calc(var(--dsh-table-spare) + min(var(--dsh-chat-content-width), 100cqw) - 100%) |  |  |
 | `--dsh-table-spare` | max(0px, calc((100cqw - var(--dsh-chat-content-width)) / 2)) |  |  |
 | `--dsh-trajectory-bottom-clearance` | calc(var(--dsh-composer-height,152px) + 16px) |  |  |
 | `--dsh-trajectory-toolbar-height` | 32px |  |  |
+| `--dsh-warning-window-top` | max(12px, var(--dsh-frame-overlay-top,12px)) |  |  |
 | `--dsh-windows-content-radius` | 16px |  |  |
 | `--dsh-windows-menu-start` | 84px |  |  |
 
-## 仅在组件中消费（46）
+## 仅在组件中消费（59）
 
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
@@ -207,26 +254,38 @@
 | `--dsh-content-font-size` | 14px |  |  |
 | `--dsh-conversation-column-width` | 0px |  |  |
 | `--dsh-conversation-viewport-height` | 100dvh |  |  |
+| `--dsh-dockkit-float-height` | （var 回退值） |  |  |
+| `--dsh-dockkit-float-width` | （var 回退值） |  |  |
+| `--dsh-dockkit-float-x` | （var 回退值） |  |  |
+| `--dsh-dockkit-float-y` | （var 回退值） |  |  |
 | `--dsh-file-type-icon-color` | var(--dsh-file-type-default-color) |  |  |
 | `--dsh-font-family-code` | var(--dsh-font-family-code-default) |  |  |
 | `--dsh-font-family-text` | var(--dsh-font-family-text-default) |  |  |
 | `--dsh-font-mono` | monospace |  |  |
+| `--dsh-hairline-width` | .5px |  |  |
 | `--dsh-hover-preview-fade` | （var 回退值） |  |  |
 | `--dsh-menu-anchor` | （var 回退值） |  |  |
+| `--dsh-menu-dismiss` | （var 回退值） |  |  |
+| `--dsh-menu-enter` | （var 回退值） |  |  |
+| `--dsh-menu-replace` | （var 回退值） |  |  |
+| `--dsh-model-anchor` | （var 回退值） |  |  |
 | `--dsh-segment-count` | （var 回退值） |  |  |
 | `--dsh-segment-index` | （var 回退值） |  |  |
 | `--dsh-sidebar-width` | （var 回退值） |  |  |
+| `--dsh-submenu-height` | 0px |  |  |
+| `--dsh-submenu-parent` | （var 回退值） |  |  |
+| `--dsh-submenu-row-offset` | 0px |  |  |
 | `--dsh-toast-hold` | 3s |  |  |
 | `--dsh-width-handle-pointer-y` | 50% |  |  |
 | `--dsh-windows-sidebar-width` | （var 回退值） |  |  |
 | `--dsh-windows-titlebar-height` | （var 回退值） |  |  |
 | `--dsh-workspace-indent` | 0px |  |  |
+| `--dsw-alias-bg-elevated` | #fff |  | ✓ |
 | `--dsw-alias-bg-l1` | （var 回退值） |  |  |
 | `--dsw-alias-bg-l2` | （var 回退值） |  |  |
 | `--dsw-alias-bg-layer-4` | （var 回退值） |  |  |
 | `--dsw-alias-fill-l1` | （var 回退值） |  |  |
 | `--dsw-alias-fill-l2` | （var 回退值） |  |  |
-| `--dsw-alias-fill-tertiary` | #00000014 |  |  |
 | `--dsw-alias-fill-tsp-secondary` | （var 回退值） |  |  |
 | `--dsw-alias-label-error` | （var 回退值） |  | ✓ |
 | `--dsw-alias-label-quaternary` | （var 回退值） |  |  |
@@ -239,13 +298,14 @@
 | `--dsw-elevation-prominent` | （var 回退值） |  |  |
 | `--dsw-elevation-soft` | （var 回退值） |  |  |
 | `--dsw-elevation-stroke` | （var 回退值） |  |  |
-| `--dsw-focus-ring-color` | var(--dsw-alias-state-business-primary) |  |  |
+| `--dsw-focus-ring-color` | var(--dsw-alias-state-business-primary) |  | ✓ |
 | `--dsw-focus-ring-width` | （var 回退值） |  |  |
 | `--dsw-font` | sans-serif |  |  |
 | `--dsw-font-mono` | ui-monospace, SFMono-Regular, Menlo, monospace |  |  |
-| `--dsw-hovercard-bg` | （var 回退值） |  |  |
 | `--dsw-menu-backdrop-filter` | （var 回退值） |  |  |
 | `--dsw-radius-panel` | （var 回退值） |  |  |
+| `--dsw-specific-sidebar-wash-top-clear` | （var 回退值） |  | ✓ |
+| `--dsw-static-violet-600` | （var 回退值） |  | ✓ |
 
 ## 圆角 / 阴影 / 过渡（15）
 
@@ -276,7 +336,7 @@
 | `--dsw-gradient-onboarding-violet-stops` | #2a2fb6 33.102%, #8b76f6 50.954%, #c5c0ff 85.326%, #2a2fb6 |  | ✓ |
 | `--dsw-linear-gradient-think` | linear-gradient(180deg, #fff 20.19%, #fff0 100%) | linear-gradient(180deg, #151517 20.19%, #15151700 100%) | ✓ |
 | `--dsw-linear-think-select` | linear-gradient(180deg, #f5f6f7 20.19%, #f5f6f700 100%) |  | ✓ |
-| `--dsw-menu-surface-fill` | #f8f9fa94 | #43454a73 | ✓ |
+| `--dsw-menu-surface-fill` | #fcfdfeb3 | #303136a3 | ✓ |
 | `--shiki-background` | var(--dsw-alias-markdown-code-block) |  |  |
 | `--shiki-foreground` | var(--dsw-alias-label-primary) |  |  |
 | `--shiki-token-comment` | #868e96 | #adb5bd | ✓ |
@@ -293,8 +353,8 @@
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
 | `--ds-font-family-code` | var(--dsh-font-family-code-default) |  |  |
-| `--dsh-font-family-code-default` | \"SF Mono\", \"JetBrains Mono\", \"Fira Code\", Consolas, \"Liberation Mono\", Menlo, Courier, \"PingFang SC\", \"Microsoft YaHei\" |  |  |
-| `--dsh-font-family-text-default` | -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif |  |  |
+| `--dsh-font-family-code-default` | "SF Mono", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, Courier, "PingFang SC", "Microsoft YaHei" |  |  |
+| `--dsh-font-family-text-default` | -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif |  |  |
 | `--dsw-font-base-16` | 16px/24px var(--dsw-font-family) |  |  |
 | `--dsw-font-base-16-font-family` | var(--dsw-font-family) |  |  |
 | `--dsw-font-base-16-font-size` | 16px |  |  |
@@ -308,7 +368,7 @@
 | `--dsw-font-base-strong-16-font-weight` | 500 |  |  |
 | `--dsw-font-base-strong-16-line-height` | 24px |  |  |
 | `--dsw-font-family` | var(--dsh-font-family-text-default) |  |  |
-| `--dsw-font-family-brand` | \"Montserrat\", var(--dsh-font-family-text-default) |  |  |
+| `--dsw-font-family-brand` | "Montserrat", var(--dsh-font-family-text-default) |  |  |
 | `--dsw-font-l-20` | 500 20px/28px var(--dsw-font-family) |  |  |
 | `--dsw-font-l-20-font-family` | var(--dsw-font-family) |  |  |
 | `--dsw-font-l-20-font-size` | 20px |  |  |
@@ -477,7 +537,7 @@
 | `--dsw-font-xxxs-strong-11-font-weight` | 500 |  |  |
 | `--dsw-font-xxxs-strong-11-line-height` | 14px |  |  |
 
-## 静态色板 static（76）
+## 静态色板 static（81）
 
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
@@ -537,9 +597,11 @@
 | `--dsw-static-neutral-bluish-150` | #e9ecf2 | #e9ecf2 |  |
 | `--dsw-static-neutral-bluish-200` | #e1e5ee | #e1e5ee |  |
 | `--dsw-static-neutral-bluish-300` | #cfd3d6 | #cfd3d6 |  |
+| `--dsw-static-neutral-bluish-310` | #cad2db | #cad2db |  |
 | `--dsw-static-neutral-bluish-400` | #adb2b8 | #adb2b8 |  |
 | `--dsw-static-neutral-bluish-50` | #f9fafb | #f9fafb |  |
 | `--dsw-static-neutral-bluish-500` | #979da6 | #979da6 |  |
+| `--dsw-static-neutral-bluish-55` | #f5f7fa | #f5f7fa |  |
 | `--dsw-static-neutral-bluish-60` | #f5f6f7 | #f9fafb |  |
 | `--dsw-static-neutral-bluish-600` | #81858c | #81858c |  |
 | `--dsw-static-neutral-bluish-700` | #61666b | #61666b |  |
@@ -548,6 +610,7 @@
 | `--dsw-static-neutral-bluish-800` | #353638 | #353638 |  |
 | `--dsw-static-neutral-bluish-850` | #2c2c2e | #2c2c2e |  |
 | `--dsw-static-neutral-bluish-875` | #232324 | #232324 |  |
+| `--dsw-static-neutral-bluish-90` | #edf0f4 | #edf0f4 |  |
 | `--dsw-static-neutral-bluish-900` | #1b1b1c | #1b1b1c |  |
 | `--dsw-static-neutral-bluish-950` | #151517 | #151517 |  |
 | `--dsw-static-red-100` | #fee2e2 | #fee2e2 | ✓ |
@@ -557,17 +620,21 @@
 | `--dsw-static-red-500` | #ef4444 | #ef4444 | ✓ |
 | `--dsw-static-red-600` | #ec1313 | #ec1313 | ✓ |
 | `--dsw-static-red-600-a08` | #ec131314 | #ec131314 | ✓ |
+| `--dsw-static-red-900` | #570c0c | #570c0c | ✓ |
+| `--dsw-static-violet-400` | #a78bfa | #a78bfa | ✓ |
 
-## 插件私有（9）
+## 插件私有（11）
 
 | Token | 浅色 | 深色 | 插件 |
 | --- | --- | --- | :---: |
 | `--cppc-hovercard-bg` | （插件注入） |  | ✓ |
+| `--cppc-on-color-ink` | （插件注入） |  | ✓ |
 | `--cppc-shimmer-1` | （插件注入） |  | ✓ |
 | `--cppc-shimmer-2` | （插件注入） |  | ✓ |
 | `--cppc-shimmer-3` | （插件注入） |  | ✓ |
+| `--dsw-specific-sidebar-nav-item-hover` | （插件注入） |  | ✓ |
 | `--dsw-static-deepseek-750` | （插件注入） |  | ✓ |
-| `--dsw-static-red-900` | （插件注入） |  | ✓ |
+| `--dsw-static-violet-900` | （插件注入） |  | ✓ |
 | `--primary` | （插件注入） |  | ✓ |
 | `--primary-color` | （插件注入） |  | ✓ |
 | `--shiki-token-link` | （插件注入） |  | ✓ |

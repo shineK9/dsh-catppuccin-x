@@ -257,10 +257,53 @@ test('remaining built-in surfaces are themed (floating UI / status / diff / shik
   assert.equal(patch['--dsw-alias-onboarding-accent'].light, '#fe640b')
   assert.equal(patch['--dsw-alias-bg-document-selection'].light, 'color-mix(in srgb, #fe640b 30%, transparent)')
 
-  // hovercard / 文本选择靠静态 CSS 覆盖（哈希类名兜底 + ::selection）
+  // 0.2.2 起悬停卡改读官方 alias token，旧的哈希类名兜底已删除；文本选择仍是 ::selection。
   const bundle = await readFile(new URL('../lib/client.js', import.meta.url), 'utf8')
-  assert.ok(bundle.includes('[class*="_card_"]{--dsw-hovercard-bg:var(--cppc-hovercard-bg'))
+  assert.equal(bundle.includes('_card_]{--dsw-hovercard-bg'), false, 'the 0.2.1 hash-class hovercard hack must be gone')
+  assert.equal(tokens['--dsw-alias-hovercard-bg'], 'var(--cppc-hovercard-bg)')
+  assert.equal(tokens['--dsw-alias-hovercard-label-primary'], '#fbfcfe')
   assert.ok(bundle.includes('::selection{background:color-mix(in srgb,var(--dsw-alias-brand-primary) 26%'))
+})
+
+test('0.2.2 surfaces the built-in theme only painted in neutral grey are themed too', async () => {
+  const { registered } = await probe('coldbrew', 'mauve')
+  const light = registered.find((item) => item.id === 'catppuccin-coldbrew').tokens
+  const { registered: darkRegistered } = await probe('mocha', 'mauve')
+  const dark = darkRegistered.find((item) => item.id === 'catppuccin-mocha').tokens
+
+  // 卡片 / 抬升面：浅色用底色叠一层 label，深色用 surface0/1
+  assert.ok(String(light['--dsw-alias-card-fill']).startsWith('color-mix(in srgb, var(--dsw-alias-label-primary) 3%'))
+  assert.equal(dark['--dsw-alias-card-fill'], '#313244')
+  assert.equal(dark['--dsw-alias-card-fill-hover'], '#45475a')
+  assert.equal(light['--dsw-alias-bg-elevated'], '#fbfcfe')
+
+  // 上下文图表三类颜色互不相同
+  assert.equal(light['--dsw-alias-chart-messages'], '#1e66f5')
+  assert.equal(light['--dsw-alias-chart-tools'], '#8839ef')
+  assert.notEqual(light['--dsw-alias-chart-system'], light['--dsw-alias-chart-messages'])
+
+  // 悬停卡两种明暗都是深色浮层：浅色 flavor 用深字色，深色 flavor 用 surface0
+  assert.equal(light['--dsw-alias-hovercard-bg'], 'var(--cppc-hovercard-bg)')
+  assert.equal(light['--cppc-hovercard-bg'], '#2f3c56')
+  assert.equal(dark['--cppc-hovercard-bg'], '#313244')
+
+  // JSON 树 / 已完成状态 / 有色底前景
+  assert.equal(light['--dsw-alias-json-tree-string'], '#40a02b')
+  assert.equal(light['--dsw-alias-json-tree-keyword'], '#8839ef')
+  assert.equal(light['--dsw-alias-state-done-primary'], '#8839ef')
+  assert.equal(light['--dsw-alias-label-on-color'], 'var(--dsw-alias-label-primary-foreground)')
+
+  // 插图四层同色系：前景面比背衬亮一档
+  assert.equal(light['--dsw-alias-illustration-surface'], '#dde6f2')
+  assert.equal(light['--dsw-alias-illustration-backing'], '#cbd7e8')
+  assert.equal(dark['--dsw-alias-illustration-surface'], '#45475a')
+  assert.equal(dark['--dsw-alias-illustration-backing'], '#585b70')
+
+  // 强调色跟随项：选中卡片边框 / 轨迹高亮 / toast 操作 / 侧栏闪烁
+  for (const token of ['--dsw-alias-border-selected', '--dsw-alias-trajectory-accent', '--dsw-alias-toast-action', '--dsw-specific-sidebar-right-flash']) {
+    assert.equal(light[token], 'var(--dsw-alias-brand-primary)', token + ' must follow the accent')
+  }
+  assert.equal(light['--dsw-static-violet-400'], '#8839ef')
 })
 
 test('settings page no longer renders font inputs', async () => {
