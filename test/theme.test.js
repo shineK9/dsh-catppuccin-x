@@ -306,6 +306,21 @@ test('0.2.2 surfaces the built-in theme only painted in neutral grey are themed 
   assert.equal(light['--dsw-static-violet-400'], '#8839ef')
 })
 
+test('desktop chrome stays flat and the Windows titlebar follows the session background', async () => {
+  const bundle = await readFile(new URL('../lib/client.js', import.meta.url), 'utf8')
+  // dsh-workbench 的胶片颗粒（--wb-grain）会让侧栏与标题条发灰发脏，主题里必须置空；
+  // 它在 #wb-grain-theme 里还会动态重写该变量，所以要 !important。
+  assert.ok(bundle.includes('html body{--wb-grain:none!important}'), 'workbench grain must be muted')
+  // Windows 标题条内置刷的是侧栏色，改成会话底色才能和 centerCol 连成一片。
+  assert.ok(
+    bundle.includes('html[data-windows-titlebar] div:has(> [data-shell-overlay])::before{background:var(--dsw-alias-bg-base)}'),
+    'the windows titlebar strip must use the session background'
+  )
+  // 交界处的 16px 圆角由 centerCol 自己画，frame 仍是侧栏色 —— 圆角外侧的楔形缺口
+  // 因此保持侧栏色，侧栏顶边顺着圆弧收进标题栏。
+  assert.equal(bundle.includes('_centerCol{border-radius'), false, 'the corner must stay owned by DSH, not re-drawn')
+})
+
 test('settings page no longer renders font inputs', async () => {
   const definition = await loadBundle()
   let page = null
